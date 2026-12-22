@@ -1,0 +1,26 @@
+name: "故障报告 / Bug report"
+description: "使用虚构对话复现。Use synthetic conversations only."
+body:
+  - type: markdown
+    attributes:
+      value: "隐私或安全漏洞请按 SECURITY.md 私下报告。Do not post secrets, private conversations, IDs, file paths or security issues."
+  - type: input
+    id: versions
+    attributes:
+      label: "Aridge, Windows, Codex, Antigravity, Chrome versions / 各端版本"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps with synthetic chats / 虚构对话复现步骤"
+      placeholder: "Which direction? Which stage? Expected vs observed. 请注明投递方向、停止阶段、预期和实际结果。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: redacted
+    attributes:
+      label: "Privacy / 隐私"
+      options:
+        - label: "I removed personal information and credentials / 已移除个人信息和凭据"
+          required: true

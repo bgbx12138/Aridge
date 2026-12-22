@@ -1,0 +1,6 @@
+{
+  "name": "duet-bridge",
+  "displayName": "Aridge · Agent Bridge",
+  "version": "0.8.5",
+  "description": "Codex 与 Antigravity 双向协作，可按标题绑定 Gemini App。用法与更新见插件目录 ARIDGE.md 或 http://127.0.0.1:18746/guide"
+}

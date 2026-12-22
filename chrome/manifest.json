@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Aridge · Gemini 网页桥",
+  "version": "0.8.5",
+  "description": "按需读取 Gemini 侧栏标题与 ID，仅在已绑定的对话中后台收发 Aridge 任务。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgjuR2Qnmjpc+h1+YqM+8uw+5rI3vaq07Hm7kBVwcj0N0UJnXqMM2fybIhd5nkT3cqd7qCm9lfdr6auNj5OQtZF/JbW7WX9G0Eq3yRvaWKS1TGezfBeg9mgjvyXvhRKX1vATra85+GvcwX6ZqxF8lZbjkyyaFhRUdQ22CjISbxUxqsUNRVJ5aLgz23YN8LlvlQo3TtsyFY26Z6jXNCXE/feyXJ6ZFJ1jCm+lTguzo1hg5+vNcfLTqxhzxQ1XkQn9VKFG3pvd9ZfzWJVhEsvJcopEVDCsGr0vxPsUCeS4wWiGtNrwayZpt5nLSfe2woVJxiQLWLy8aaiHkKaoIzmxLQIDAQAB",
+  "permissions": ["alarms", "scripting"],
+  "host_permissions": ["https://gemini.google.com/*","http://127.0.0.1/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "Aridge · 连接本地服务"}
+}

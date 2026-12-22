@@ -1,0 +1,47 @@
+name: Windows checks and packages
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test from source
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -B -X utf8 -m unittest discover -s tests -v
+          node --check web/app.js
+          node --check web/i18n.js
+          node --check chrome/worker.js
+          node tests/test_i18n.js
+          node tests/test_worker.js
+      - name: Check pinned runtime and release contents
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -B tools/prepare_runtime.py
+          .\runtime\python.exe -B -X utf8 -m unittest discover -s tests
+          python -B tools/package.py
+          python -B -X utf8 tools/verify_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aridge-Windows-x64
+          path: |
+            dist/Aridge-*.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14

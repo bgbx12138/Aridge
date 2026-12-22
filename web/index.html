@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Aridge · Agent Bridge</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="codex" viewBox="0 0 24 24">
+      <path d="M7 5.3a8.1 8.1 0 0 1 13.6 5.1 5.2 5.2 0 0 1-4.7 8.5A5.5 5.5 0 0 1 8 19a5.6 5.6 0 0 1-5.1-8.2A5.7 5.7 0 0 1 7 5.3Z"/>
+      <path d="m7.5 9.2 3.3 3-3.3 3M13 15.2h3.6"/>
+    </symbol>
+    <symbol id="gemini" viewBox="0 0 24 24">
+      <path d="M2 18C8 18 7 6 12 6S16 18 22 18M6 20c3-1 4-5 6-5s3 4 6 5"/>
+    </symbol>
+    <symbol id="web" viewBox="0 0 24 24">
+      <path d="M12 1.2C13 8 16 11 22.8 12 16 13 13 16 12 22.8 11 16 8 13 1.2 12 8 11 11 8 12 1.2Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 5v6h-6M3 19v-6h6M20 10A8.4 8.4 0 0 0 5 6M4 14a8.4 8.4 0 0 0 15 4"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m6.5 4.5 12 7.5-12 7.5Z" fill="currentColor"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="unlink" viewBox="0 0 24 24"><path d="m12 7 3-3a4.3 4.3 0 1 1 6 6l-3 3M12 17l-3 3a4.3 4.3 0 0 1-6-6l3-3m9 4 4 4M5 5l4 4"/></symbol>
+    <symbol id="switch" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 1 1 16 0"/></symbol>
+    <symbol id="system" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M7 18H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 3Z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7v.3m0 3h.01"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap mast">
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2=".4" y2="1">
+            <stop stop-color="#388dff"/><stop offset="1" stop-color="#153dcc"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="42" height="42" rx="12" fill="url(#sky)"/>
+        <path d="M9 32 18 13Q22 5 26 13L35 32" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M8 22Q22 31 36 22" fill="none" stroke="#81f8e1" stroke-width="3.6"/>
+        <circle cx="8.5" cy="22" r="2.75" fill="#81f8e1"/><circle cx="35.5" cy="22" r="2.75" fill="#81f8e1"/>
+      </svg>
+      <h1>Aridge<span> · Agent Bridge</span></h1>
+      <div class="language" role="group" aria-label="语言选择"><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button></div>
+      <span id="service" class="service"><span class="dot"></span><span>连接中</span></span>
+      <button id="refresh-btn" class="icon-btn" title="刷新状态" aria-label="刷新状态"><svg class="icon"><use href="#refresh"/></svg></button>
+      <button id="stop-all" class="danger" disabled><svg class="icon"><use href="#stop"/></svg>全部停止</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript>请启用 JavaScript 以管理本机协作。</noscript>
+    <div id="offline" class="alert" role="alert" hidden></div>
+    <section class="overview" aria-label="客户端投递与用量">
+      <article id="host-codex">
+        <div class="host-name"><span class="badge"><svg class="icon"><use href="#codex"/></svg></span><h2>Codex</h2><span class="host-status">检查中</span></div>
+        <p class="quota">等待本地用量记录</p>
+        <p class="detail"></p>
+      </article>
+
+      <div class="crossing">
+        <svg class="bridge" viewBox="0 0 460 118" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="wire">
+              <stop stop-color="#0b73e3" stop-opacity=".18"/>
+              <stop offset=".24" stop-color="#4285d8"/>
+              <stop offset=".76" stop-color="#5f81cd"/>
+              <stop offset="1" stop-color="#6386ca" stop-opacity=".18"/>
+            </linearGradient>
+            <pattern id="verticals" width="15" height="90" patternUnits="userSpaceOnUse"><path d="M.5 0v90" stroke="#4384dd" stroke-opacity=".36"/></pattern>
+            <path id="arc" d="M5 72Q72 69 110 14Q230 88 350 14Q388 69 455 72"/>
+          </defs>
+          <path fill="url(#verticals)" d="M5 72Q72 69 110 14Q230 88 350 14Q388 69 455 72Z"/>
+          <g stroke="url(#wire)">
+            <use href="#arc" stroke-width="1.5"/>
+            <use href="#arc" y="4" opacity=".4"/>
+            <path d="M4 72h452M4 91h452" stroke-width="1.7"/>
+            <path d="M50 101h360M28 109h404M130 115h200" opacity=".25"/>
+          </g>
+          <g stroke="#5082c5" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M106 71V11h8v60m-8 21v10h8V92m232-21V11h8v60m-8 21v10h8V92"/>
+            <path d="M100 102h20m220 0h20"/>
+          </g>
+          <path d="M5 79h450" class="outbound" stroke="#007aff" stroke-width="2" stroke-dasharray="7 7"/>
+          <path d="M5 85h450" class="inbound" stroke="#66b3fa" stroke-width="2" stroke-dasharray="7 7"/>
+          <g fill="#0966c2"><circle cx="110" cy="10" r="3.5"/><circle cx="350" cy="10" r="3.5"/></g>
+          <rect x="207" y="58" width="46" height="46" rx="16" fill="#176ed5" stroke="#fff" stroke-width="2"/>
+          <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M219 76h22l-5-5m5 15h-22l5 5"/>
+          </g>
+        </svg>
+        <span id="summary">正在连接本机服务</span>
+      </div>
+
+      <article id="host-gemini">
+        <div class="host-name"><span class="badge"><svg class="icon"><use href="#gemini"/></svg></span><h2>Antigravity</h2><span class="host-status">检查中</span></div>
+        <p class="quota">额度请在客户端查看</p>
+        <p class="detail"></p>
+      </article>
+      <article id="host-web">
+        <div class="host-name"><span class="badge"><svg class="icon"><use href="#web"/></svg></span><h2>Gemini <span>网页端</span></h2><span class="host-status">检查中</span></div>
+        <p class="quota">可选第三端</p>
+        <p class="detail"></p>
+      </article>
+    </section>
+
+    <div class="chat-mode">
+      <label><input id="agent-routing" class="mode-switch" type="checkbox" role="switch" disabled>由智能体指定收件人</label>
+      <small>适用于本机所有已开启的配对。智能体可直接选择桌面、已绑定的 Gemini 网页或三方。普通聊天不会触发投递。</small>
+    </div>
+    <div class="section-heading">
+      <h2>对话配对 <span id="total">–</span></h2>
+      <div class="controls">
+        <button class="quiet" id="open-guide" aria-haspopup="dialog"><svg class="icon"><use href="#help"/></svg>使用指南</button>
+        <button class="primary" id="new-pair" disabled><svg class="icon"><use href="#plus"/></svg>新建配对</button>
+      </div>
+    </div>
+    <section id="empty" class="panel blank">
+      <div class="empty-graphic" aria-hidden="true">
+        <span><svg class="icon"><use href="#codex"/></svg></span>
+        <svg class="icon"><use href="#switch"/></svg>
+        <span><svg class="icon"><use href="#gemini"/></svg></span>
+      </div>
+      <h3 id="empty-title">正在读取配对</h3>
+      <p id="empty-detail">等待本机服务响应…</p>
+    </section>
+    <section id="welcome" class="panel" aria-labelledby="welcome-title" hidden>
+      <h3 id="welcome-title">在任一端说一句话，就能配对</h3>
+      <ol class="steps">
+        <li><strong>打开两个原对话</strong>
+          <p>在同一台电脑上登录 Codex 和 Antigravity 桌面端，各打开一个本地对话。记下对方的完整标题，重名时需选定具体对话。</p>
+        </li>
+        <li><strong>告诉任一端对方的标题</strong>
+          <p>在 Codex 里说<br><code>用双向桥配对 Antigravity 的「项目讨论」</code></p>
+          <p>或在 Antigravity 里说<br><code>用双向桥配对 Codex 的「算法复核」</code></p>
+        </li>
+        <li><strong>在原对话里发起协作</strong>
+          <p>配对不会自动发消息。准备好后，对 Codex 说「你和 Gemini 讨论一下这个方案，回来告诉我结论」，或对 Gemini 说「你跟 Codex 聊聊」。</p>
+        </li>
+        <li><strong>按需加入 Gemini 网页端</strong>
+          <p>在 Chrome 加载 Aridge 扩展后，说「把 Gemini 网页里的《论文复核》绑定到这里」。也可在配对详情中选择网页对话。</p>
+        </li>
+      </ol>
+      <div class="welcome-bottom">
+        <p>可以随时关闭管理页。请保持两个桌面客户端运行。</p>
+        <button id="next-step" class="primary" disabled>在这里手动配对</button>
+      </div>
+    </section>
+    <div class="workspace" id="workspace" hidden>
+      <nav id="pairs" aria-label="已配对的对话"></nav>
+      <section class="panel inspect" aria-label="配对详情">
+        <div id="pair"></div>
+        <div class="activity">
+          <div class="activity-heading">
+            <h3><svg class="icon"><use href="#chat"/></svg>通信记录</h3>
+            <span id="timeline-info">最新消息在前</span>
+          </div>
+          <ol id="events"></ol>
+        </div>
+      </section>
+    </div>
+    <footer><span>Aridge · Agent Bridge <span id="version"></span></span><a id="manual" href="/guide" target="_blank" rel="noopener">使用说明与更新</a><span>仅在本机中转 · 模型请求由各自客户端处理</span></footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="modal-head">
+      <h2 id="guide-title">使用指南</h2>
+      <button class="icon-btn" id="close-guide" aria-label="关闭使用指南" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="tips">
+      <h3>直接在原对话里说</h3>
+      <p>开启「允许在原对话中发起协作」后，模型会结合上下文判断何时联系对方。刚约好讨论时，可以直接说「那就开始吧」。询问「发过去了吗」能让助手查看投递记录。</p>
+      <p>「已提交」表示客户端已接单。「已收到」表示对方的对话里出现了对应消息。要立即停止转发，单独发 <code>@双向桥 停止</code>。</p>
+      <h3>邀请网页参与</h3>
+      <p>只问网页时说「请 Gemini App 复核」。说「请三方一起讨论」时，另一桌面端先答，网页再复核，结果回到发起端。</p>
+      <p><a class="manual-link" href="/guide" target="_blank" rel="noopener">安装与使用说明</a></p>
+      <h3>后台运行</h3>
+      <p>可以关闭此页，请保持两端运行。客户端重启或提示未加载时，重新打开配对的原对话，再查看协作状态。</p>
+      <h3>暂停与停止</h3>
+      <p>讨论中可以在任一端插话。由该端的模型考虑你的补充，插件不会直接转发插话，也不会因此停止。</p>
+      <p>暂停后可继续。停止会结束本次转发并保留配对，下次需重新发起。已发送的任务可能继续执行。</p>
+    </div>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <form id="form">
+      <div class="modal-head">
+        <h2 id="dialog-title"></h2>
+        <button class="icon-btn" id="close-dialog" type="button" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <p id="dialog-desc"></p>
+      <div id="fields"></div>
+      <p id="form-error" class="alert" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button id="cancel" type="button">取消</button>
+        <button id="submit" class="primary" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

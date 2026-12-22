@@ -1,0 +1,15 @@
+name: "功能建议 / Feature request"
+description: "描述希望完成的任务 / Describe the intended outcome."
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: "场景和现有限制 / Use case and current limitations"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "期望结果和数据边界 / Expected behavior and data boundaries"
+    validations:
+      required: true
