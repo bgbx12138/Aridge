@@ -6,6 +6,8 @@ Dashboard `Open-Aridge.cmd` · English http://127.0.0.1:18746/guide/en · 中文
 
 Aridge now recognizes the model button and all four tier labels in the Simplified Chinese Antigravity interface. After switching, leave the chat visible for about a second. The dashboard confirms the selection for that chat. No test message is needed. To upgrade, wait for all collaborations to finish, extract the new Windows ZIP and run `setup.cmd`. The Chrome extension stays at 0.8.5 and needs no reload.
 
+If the model check blocked the first submission, detecting the selection restores the ready state. The previous receipt stays in history. Check the current model and selection time with `--status` before making a fresh request. Aridge does not replay the old draft.
+
 ## Agent-selected recipients
 
 Enable “Let agents choose recipients” on the dashboard to authorize all chat-enabled pairs on this device. Once paired, each desktop agent can choose the other desktop, the bound Gemini Web chat, or both. Agents must honor user restrictions. The bridge does not interpret chat wording to restrict, select or change recipients during lookup, delivery or return. Send `@Aridge stop` on its own to stop the relay. Delivered messages cannot be recalled. New installations default to compatibility mode.

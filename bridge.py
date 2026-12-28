@@ -17,7 +17,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from adapters import (model_history, selector_model, Clients, Gate, NotStarted, Unconfirmed, LABEL, OTHER,
+from adapters import (model_history, selector_model, Clients, Gate, NotStarted, Unconfirmed, LABEL, OTHER, MODEL_REQUIRED,
                       envelope, need, quota_text, read_new, valid_id)
 from chat_start import Tail, confirmed_draft, event, is_stop
 from pair_chat import ADDRESS, resolve
@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent
 AUTHORITY = "%s:%s" % ADDRESS
 VERSION = "0.8.6"
 RESTART_STOP = "后台已重启，已停止。请核对在途消息后结束本次协作"
+UNKNOWN_TIER = "未验证该模型档位，已停止投递："
 ACTIVE = ("active", "paused", "error")
 
 
@@ -123,6 +124,7 @@ class Bridge:
                 p["detail"] = LABEL[w["target"]] + " 已收到，已恢复回信监听"
             elif p["state"] in ("active", "paused"):
                 self.finish(p, "error", RESTART_STOP)
+            self.refresh_model_status(p)
             if p["chat_enabled"]:
                 try:
                     self.listen(p, True)
@@ -281,11 +283,21 @@ class Bridge:
         self.log(p, "system", LABEL[host] + " 原对话发起", "已受理")
         self.save()
 
+    def refresh_model_status(self, p):
+        # Only a pre-submit model failure can become ready. Preserve its receipt
+        # and never re-create the failed task or clear an ambiguous submission.
+        if (p["state"] == "error" and p.get("count") == 0 and "work" not in p
+                and (p["detail"] == MODEL_REQUIRED or p["detail"].startswith(UNKNOWN_TIER))
+                and p.get("selector") and self.model_preview(p)):
+            p.update(state="ready", detail="模型已识别，上次未提交，可重新发起。不会自动重发")
+            self.log(p, "system", p["detail"], "模型已识别")
+
     def observe_model(self, cid, label):
         with self.lock:
             for p in self.pairs:
                 if p["gemini_id"] == cid and p.get("selector") != label:
                     p.update(selector=label, selected_at=stamp())
+                    self.refresh_model_status(p)
                     self.save()
 
     def model_preview(self, p):
@@ -523,7 +535,10 @@ class Bridge:
                 record = p.get("continuation", {})
                 previous = (record.get("kind") if p["state"] == "done" and record.get("host") == host
                             and record.get("route") == self.route(p) else None)
+                model = self.model_preview(p)
                 return dict(status="report", state=p["state"], detail=p["detail"],
+                            **(dict(gemini_model=model) if model else {}),
+                            **(dict(selected_at=p["selected_at"]) if model and p.get("selected_at") else {}),
                             **({"agent_routing":True} if self.state.get("agent_routing") is True else {}),
                             **self.delivery_status(p),
                             **(dict(continuation=previous) if previous else {}),
@@ -733,7 +748,7 @@ class Bridge:
             p["detail"] = "正在投递到 " + LABEL[host]
             if host == "gemini" and "selector" in p:
                 model = self.model_preview(p)
-                need(model, "未验证该模型档位，已停止投递：" + p["selector"])
+                need(model, UNKNOWN_TIER + p["selector"])
                 w["expected_model"] = model
             self.save()  # A reserved token forbids another invocation, including after a crash.
             self.inflight.add(p["id"])

@@ -237,6 +237,8 @@ const english = {
   "原对话暂不可读，等待恢复": "Waiting for the original chat to be available",
   "队列暂不可读，只核对原回执": "Queue unavailable. Checking the original receipt only.",
   "等待你的协作请求": "Ready for a request",
+  "模型已识别": "Model detected",
+  "模型已识别，上次未提交，可重新发起。不会自动重发": "Model detected. The last request was not submitted. You can retry it. No automatic resend.",
   "仅从管理页发起": "Start from dashboard only",
   "已在目标对话中核对本条消息的编号": "Matched the delivery ID in the target chat.",
   "已核对网页对话 ID 和本轮编号": "Verified the web chat and delivery IDs.",

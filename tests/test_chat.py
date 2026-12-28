@@ -8,12 +8,51 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from bridge import Bridge, Gate, RESTART_STOP
+from adapters import MODEL_REQUIRED
 from chat_start import intent, draft_signal
 from test_adapters import prompt, reply
 from test_bridge import FakeClients
 
 
 class ChatTests(unittest.TestCase):
+    def test_model_recovered_on_upgrade_status_then_one_fresh_send(self):
+        p = self.pair()
+        self.bridge.state["agent_routing"] = True
+        self.bridge.finish(p, "error", MODEL_REQUIRED)
+        p.update(selector="Gemini Neon Extra High", selected_at="2025-01-01 12:00:00")
+        self.bridge.save()
+        self.bridge = Bridge(self.clients, self.folder)
+        source = dict(source="codex", source_id=p["codex_id"])
+        for _ in range(2):
+            result = self.bridge.change(dict(source, action="chat_status"))
+            self.assertEqual(result["state"], "ready")
+            self.assertEqual(result["gemini_model"], "gemini-4-neon-xhigh")
+            self.assertEqual(result["selected_at"], p["selected_at"])
+            self.assertEqual([e["status"] for e in result["recent"][:2]], ["模型已识别", "已停止"])
+        self.tick()
+        self.assertFalse(self.clients.sent)
+        ticket = self.bridge.change(dict(source, action="chat_recipients"))["ticket"]
+        request = dict(source, action="chat_send", ticket=ticket, to="desktop", body="new request")
+        self.assertEqual(self.bridge.change(request)["status"], "accepted")
+        self.tick()
+        self.assertEqual(self.clients.selected, "gemini-4-neon-xhigh")
+        self.assertEqual(self.clients.sent[0][:2], ("gemini", p["gemini_id"]))
+        with self.assertRaises(Gate):
+            self.bridge.change(request)
+        self.assertEqual(len(self.clients.sent), 1)
+
+    def test_new_selector_resolves_only_a_confirmed_model_preflight_failure(self):
+        a, b = self.pair(), self.pair(1)
+        self.bridge.finish(a, "error", MODEL_REQUIRED)
+        self.bridge.finish(b, "error", "未取得 Gemini 投递回执，不重发")
+        self.bridge.observe_model(a["gemini_id"], "?")
+        self.assertEqual(a["state"], "error")
+        for p in (a, b):
+            self.bridge.observe_model(p["gemini_id"], "Gemini Helium Medium")
+        self.assertEqual((a["state"], b["state"]), ("ready", "error"))
+        self.tick()
+        self.assertFalse(self.clients.sent)
+
     def test_english_web_requests_never_use_desktop_fallback(self):
         for message in ("Ask Gemini Web to review this", "Have all three discuss it"):
             mode = intent("codex", message)

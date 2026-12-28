@@ -3,7 +3,9 @@
 ## 0.8.6
 
 - Antigravity 现在支持中文和英文模型按钮。切换模型或档位后，桥只更新当前对话的记录。服务启动时也会尝试读取已显示的对话。
+- 修复了模型已识别、查询仍显示旧错误的问题。若上次因无法识别模型而未提交，恢复后可以重新发起，原回执保留，旧稿不会自动重发。
 - Aridge recognizes Chinese and English model selectors in Antigravity. Changing the model or tier updates only that chat. The reader also checks for a visible chat on startup.
+- Status now reports the detected model. After a model check blocked the first submission, the pair becomes ready again when the selection is recognized. The previous receipt stays in history and no draft is replayed.
 
 ## 0.8.5
 

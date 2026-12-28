@@ -12,6 +12,8 @@ After initial binding, the originating agent chooses recipients using --recipien
 
 0.8.6 支持 Antigravity 的简体中文和英文模型按钮。以目标对话最近读取的手选模型和档位为准，不固定档位。若无法确认，核对管理页的目标对话和模型记录。请勿借用其他对话的档位，也无需手动发送占位消息。
 
+使用 --status 时，gemini_model 是本组当前可识别的模型，selected_at 是界面选择的记录时间。若 state 为 ready 且明确提示上次未提交，以当前状态为准。recent 中的旧错误属于历史记录。核对用户授权和最新回执后才可重新发起一次。
+
 「后台核对」表示扩展正在只读检查原网页的已保存回信，不需手动打开网页。网页在等待发送按钮、核对草稿或等待回执时，不要另起一轮或自动重新起草。
 
 ## 首次配对

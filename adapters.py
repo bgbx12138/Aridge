@@ -10,6 +10,7 @@ from pathlib import Path
 
 LABEL = {"codex": "Codex", "gemini": "Gemini", "user": "用户", "web": "Gemini App"}
 OTHER = {"codex": "gemini", "gemini": "codex"}
+MODEL_REQUIRED = "请将配对的 Antigravity 对话放在前台约一秒，管理页显示模型后再发起协作"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -384,7 +385,7 @@ class Clients:
             # Do not invoke agentapi.bat. Pass user text directly as one argv element.
             args = [str(self.agent), "agentapi", "send-message", "--as-user"]
             model = selected or manual_model(self.path(host, cid))
-            need(model, "请将配对的 Antigravity 对话放在前台约一秒，管理页显示模型后再发起协作")
+            need(model, MODEL_REQUIRED)
             args.append("--model=" + model)
             args.extend([cid, message])
         try:
