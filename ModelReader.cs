@@ -17,8 +17,10 @@ class ModelReader {
         if (String.IsNullOrEmpty(name)) return null;
         var prefix = Regex.Match(name, @"^(?:Select model, current:|选择模型[，,]\s*当前[：:])\s*");
         if (!prefix.Success) return null;
-        string label = name.Substring(prefix.Length)
-            .Split(new string[]{". Applies to ", "。适用于"}, StringSplitOptions.None)[0].Trim();
+        // Busy composers append a hint about the next turn. Chinese UI can
+        // still use a Latin full stop. Do not split decimal model versions.
+        string label = Regex.Split(name.Substring(prefix.Length),
+            @"[.。]\s*(?:适用于|Applies to\b)")[0].Trim();
         var tier = Regex.Match(label, @"\s+(低|中|中等|高|极高|超高)$");
         if (tier.Success) {
             string suffix;

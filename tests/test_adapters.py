@@ -84,6 +84,9 @@ class ModelReaderTests(unittest.TestCase):
         source = Path(__file__).resolve().parents[1] / "ModelReader.cs"
         cases = [
             ("选择模型，当前：Gemini Neon 极高", "gemini-4-neon-xhigh"),
+            ("选择模型，当前：Gemini Neon 极高. 适用于 /btw 和此轮次之后发送的消息", "gemini-4-neon-xhigh"),
+            ("选择模型，当前：Gemini Neon 中。 适用于 /btw 和此轮次之后发送的消息", "gemini-4-neon-medium"),
+            ("选择模型，当前：Gemini Neon 高. 适用于此轮次之后发送的消息", "gemini-4-neon-high"),
             ("选择模型，当前：Gemini Neon 中", "gemini-4-neon-medium"),
             ("选择模型，当前：Gemini Helium 高。适用于所有对话", "gemini-helium-high"),
             ("选择模型, 当前: Gemini Carbon 低", "gemini-4-carbon-low"),

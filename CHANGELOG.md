@@ -1,5 +1,10 @@
 # Aridge · 版本记录 / Changelog
 
+## 0.8.7
+
+- 修复 Antigravity 正在回复时，中文模型按钮附带的 /btw 提示导致档位丢失的问题。可在当前轮进行时切换下一轮的档位，已提交的消息保持原选择。
+- Keep the selected tier when the Simplified Chinese Antigravity button adds a /btw hint during generation. Changes apply to subsequent messages and leave the current submission untouched.
+
 ## 0.8.6
 
 - Antigravity 现在支持中文和英文模型按钮。切换模型或档位后，桥只更新当前对话的记录。服务启动时也会尝试读取已显示的对话。

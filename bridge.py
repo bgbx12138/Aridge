@@ -24,7 +24,7 @@ from pair_chat import ADDRESS, resolve
 
 ROOT = Path(__file__).resolve().parent
 AUTHORITY = "%s:%s" % ADDRESS
-VERSION = "0.8.6"
+VERSION = "0.8.7"
 RESTART_STOP = "后台已重启，已停止。请核对在途消息后结束本次协作"
 UNKNOWN_TIER = "未验证该模型档位，已停止投递："
 ACTIVE = ("active", "paused", "error")

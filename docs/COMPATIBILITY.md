@@ -1,6 +1,6 @@
 # 兼容性与验收 / Compatibility and acceptance
 
-| 组件 / Component | 0.8.6 范围 / Scope |
+| 组件 / Component | 0.8.7 范围 / Scope |
 | --- | --- |
 | Windows | x64，单人账号，中文或英文。Single-user profile, bundled CPython 3.14.11. |
 | Codex Desktop | 需要本地 queue 命令、线程与消息参数、state_5.sqlite 和对话记录。Requires desktop queue flags and the local thread index. |

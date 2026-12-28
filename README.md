@@ -1,6 +1,6 @@
 # <img src="docs/logo.svg" width="42" alt=""> Aridge · Agent Bridge
 
-简体中文 · [English](README.en.md)　|　Windows x64 · v0.8.6 · [MIT](LICENSE)
+简体中文 · [English](README.en.md)　|　Windows x64 · v0.8.7 · [MIT](LICENSE)
 
 > 预览版 · 在管理页开启「由智能体指定收件人」后，只需首次绑定。智能体可在当前组直接选择桌面、已绑定网页或三方，无需重复说标题。仅在允许自动化的个人环境使用，先读 [权限和服务条款](SECURITY.md)。
 
@@ -16,7 +16,7 @@
 
 按标题搜索，确认后按对话 ID 投递。默认只在桌面两端讨论。可随时插话、查回执和停止后续转发。已交给客户端的消息无法撤回。
 
-**0.8.6** 支持 Antigravity 简体中文和英文界面的模型选择。切换模型或档位后，在该对话停留约一秒，管理页会显示最新选择。无需再发一条消息，其他对话的档位保持不变。
+**0.8.7** 支持 Antigravity 简体中文和英文界面的模型选择。切换模型或档位后，在该对话停留约一秒，管理页会显示最新选择。无需再发一条消息，其他对话的档位保持不变。正在回复时也能选择下一轮的档位。
 
 ## 先看一次完整流程
 
@@ -53,7 +53,7 @@ flowchart LR
 ## 第一次使用
 
 1. 在同一 Windows 账号下打开 Codex 桌面端和 Antigravity App，使用各自订阅账号登录，后者选 Gemini。各新建一条测试对话，发一句话并等回复。
-2. 在仓库的 **Releases** 下载 `Aridge-0.8.6-Windows-x64.zip`，完整解压并双击 `setup.cmd`。包含 Python，无需管理员权限。GitHub 自动生成的源码包不含解释器。
+2. 在仓库的 **Releases** 下载 `Aridge-0.8.7-Windows-x64.zip`，完整解压并双击 `setup.cmd`。包含 Python，无需管理员权限。GitHub 自动生成的源码包不含解释器。
 3. 双击 `Open-Aridge.cmd` 安全打开本机管理页，点击「新建配对」。也可以在 Codex 里说「把这里和 Antigravity 的《项目讨论》配对」。把书名号内的内容换成实际标题。确认配对后，再发讨论请求。
 4. 可选第三端。在 Chrome 登录 Gemini，打开 `chrome://extensions`，启用开发者模式，加载已解压的扩展程序，目录为 `%LOCALAPPDATA%\ThreadDuet\Chrome`。从配对详情的「添加网页对话」选择标题，把目标标签页留在后台。
 
