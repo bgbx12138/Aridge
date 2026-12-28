@@ -120,7 +120,7 @@ def launch(clients, cid, item, offset, allowed, report):
             send(
                 id=1,
                 method="initialize",
-                params=dict(clientInfo=dict(name="aridge", title="Aridge", version="0.8.5")),
+                params=dict(clientInfo=dict(name="aridge", title="Aridge", version="0.8.6")),
             )
             for line in proc.stdout:
                 d = json.loads(line)

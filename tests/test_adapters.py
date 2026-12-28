@@ -1,6 +1,7 @@
 """Local fixtures only. No app, account, or user transcript is needed."""
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -74,6 +75,51 @@ class ProtocolTests(unittest.TestCase):
         models.add("gemini-8-sample-low")
         self.assertIsNone(selector_model("Gemini Sample High", models))
         self.assertIsNone(selector_model("Gemini Unknown High", models))
+
+
+@unittest.skipUnless(os.name == "nt", "Windows accessibility helper")
+class ModelReaderTests(unittest.TestCase):
+    def test_localized_model_buttons_through_reader_and_selector(self):
+        framework = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319"
+        source = Path(__file__).resolve().parents[1] / "ModelReader.cs"
+        cases = [
+            ("选择模型，当前：Gemini Neon 极高", "gemini-4-neon-xhigh"),
+            ("选择模型，当前：Gemini Neon 中", "gemini-4-neon-medium"),
+            ("选择模型，当前：Gemini Helium 高。适用于所有对话", "gemini-helium-high"),
+            ("选择模型, 当前: Gemini Carbon 低", "gemini-4-carbon-low"),
+            ("选择模型，当前：Gemini Hydrogen 中等", "gemini-4-hydrogen-tiered-medium"),
+            ("Select model, current: Gemini Helium Extra High. Applies to this chat", "gemini-helium-xhigh"),
+            ("选择模型，当前：Gemini Neon High", "gemini-4-neon-high"),
+            ("选择模型，当前：Gemini Neon 未知", "?"),
+            ("Gemini Neon 极高", None),
+            ("切换模型设置", None),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            probe = Path(folder) / "Probe.cs"
+            probe.write_text('''using System;
+class Probe {
+    static void Main() {
+        Console.InputEncoding = new System.Text.UTF8Encoding(false);
+        string line;
+        while ((line = Console.ReadLine()) != null)
+            Console.WriteLine(ModelReader.ModelLabel(line) ?? "<ignore>");
+    }
+}''', encoding="utf8")
+            exe = probe.with_suffix(".exe")
+            refs = ["/r:" + str(framework / "WPF" / (name + ".dll"))
+                    for name in ("UIAutomationClient", "UIAutomationTypes", "WindowsBase")]
+            subprocess.run([str(framework / "csc.exe"), "/nologo", "/codepage:65001",
+                            "/main:Probe", "/out:" + str(exe), *refs, str(source), str(probe)],
+                           check=True, timeout=30)
+            output = subprocess.check_output([str(exe)], timeout=10,
+                input="\n".join(name for name, _ in cases).encode()).decode("ascii").splitlines()
+        self.assertEqual(len(output), len(cases))
+        for (name, expected), label in zip(cases, output):
+            with self.subTest(button=name):
+                if expected in (None, "?"):
+                    self.assertEqual(label, expected or "<ignore>")
+                else:
+                    self.assertEqual(selector_model(label, ()), expected)
 
 
 class TranscriptTests(unittest.TestCase):
@@ -331,6 +377,10 @@ class UsageTests(unittest.TestCase):
         turn("OK", "gemini-helium-high")
         clients.deliver("gemini", cid, "test")
         self.assertEqual(run.call_args.args[0][-3], "--model=gemini-helium-high")
+        # A new selection takes precedence even before another manual turn.
+        for tier in ("xhigh", "medium"):
+            clients.deliver("gemini", cid, "test", selected="gemini-4-neon-" + tier)
+            self.assertEqual(run.call_args.args[0][-3:], ["--model=gemini-4-neon-" + tier, cid, "test"])
         turn("OK", "gemini-invalid --flag")
         with self.assertRaises(Gate):
             clients.deliver("gemini", cid, "test")

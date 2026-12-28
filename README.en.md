@@ -1,6 +1,6 @@
 # <img src="docs/logo.svg" width="42" alt=""> Aridge · Agent Bridge
 
-[简体中文](README.md) · English　|　Windows x64 · v0.8.5 · [MIT](LICENSE)
+[简体中文](README.md) · English　|　Windows x64 · v0.8.6 · [MIT](LICENSE)
 
 > Preview · Enable “Let agents choose recipients” to let agents choose the other desktop, bound web chat or both after pairing. No repeated chat titles are needed. Use only where permitted. Review [permissions and provider terms](SECURITY.md) first.
 
@@ -15,6 +15,8 @@ Pair an existing **Codex** chat with an **Antigravity** chat on the same PC. Inv
 | Ask all three | Initiator → other desktop assistant → Gemini Web → initiator |
 
 Find chats by title and route by ID. Desktop discussions stay between the two desktops by default. You can join in, check receipts or stop further deliveries. Stopping cannot recall a submitted message.
+
+**0.8.6** reads model and tier changes in both the Simplified Chinese and English Antigravity interfaces. Keep the chat visible for about a second after switching. The dashboard shows the new selection for that chat without an extra message or changes to other chats.
 
 ## See the workflow
 
@@ -51,7 +53,7 @@ After linking a web chat, optionally enable **Let assistants request a web revie
 ## Quick start
 
 1. Open Codex desktop and Antigravity App under the same Windows user. Sign in with your subscriptions and select a Gemini model in Antigravity. Create a test chat in each client and finish one exchange in each.
-2. Download `Aridge-0.8.5-Windows-x64.zip` from **Releases**, extract the entire folder and run `setup.cmd`. Python is included. No administrator access is needed. GitHub's source archives omit the runtime.
+2. Download `Aridge-0.8.6-Windows-x64.zip` from **Releases**, extract the entire folder and run `setup.cmd`. Python is included. No administrator access is needed. GitHub's source archives omit the runtime.
 3. Run `Open-Aridge.cmd` to unlock the local dashboard. Select **English** at the top, then **New pair**. Alternatively ask Codex to pair this chat with the Antigravity chat named “Project review”. Use the exact title. Wait for confirmation before requesting a discussion.
 4. Optional third participant. Sign in to Gemini in Chrome. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select `%LOCALAPPDATA%\ThreadDuet\Chrome`. In the pair details, choose **Add web chat**, pick the title and leave that tab in the background.
 

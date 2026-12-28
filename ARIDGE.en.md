@@ -1,6 +1,10 @@
-# Aridge 0.8.5 User Guide
+# Aridge 0.8.6 User Guide
 
 Dashboard `Open-Aridge.cmd` · English http://127.0.0.1:18746/guide/en · 中文 http://127.0.0.1:18746/guide
+
+## Changes in 0.8.6
+
+Aridge now recognizes the model button and all four tier labels in the Simplified Chinese Antigravity interface. After switching, leave the chat visible for about a second. The dashboard confirms the selection for that chat. No test message is needed. To upgrade, wait for all collaborations to finish, extract the new Windows ZIP and run `setup.cmd`. The Chrome extension stays at 0.8.5 and needs no reload.
 
 ## Agent-selected recipients
 
@@ -59,7 +63,7 @@ Simultaneous starts are declined without disabling the pair. Extra requests whil
 ## First installation on Windows x64
 
 1. Under one trusted Windows user, run Codex desktop with a ChatGPT subscription and Antigravity App with a personal subscription and a Gemini model. This release targets the desktop App. The IDE is untested. Start a separate test conversation in each client. Send a short message and wait for a reply in each.
-2. Download Aridge-0.8.5-Windows-x64.zip from Releases. Optionally compare the output of `Get-FileHash .\Aridge-0.8.5-Windows-x64.zip -Algorithm SHA256` with SHA256SUMS.txt. Extract the whole archive before running setup.cmd as the current user. The Windows package includes Python. A source checkout requires Python 3.9 or later.
+2. Download Aridge-0.8.6-Windows-x64.zip from Releases. Optionally compare the output of `Get-FileHash .\Aridge-0.8.6-Windows-x64.zip -Algorithm SHA256` with SHA256SUMS.txt. Extract the whole archive before running setup.cmd as the current user. The Windows package includes Python. A source checkout requires Python 3.9 or later.
 3. Setup checks paths and local client commands. It installs the Antigravity sidecar and the shared Codex skill and backs up the global configuration before changing it. It sends no model task. If the dashboard is unavailable, wait for active tasks to finish and reopen Antigravity.
 4. Run `Open-Aridge.cmd`, select English and choose New pair. Check both titles and ID suffixes. Alternatively ask Codex to pair this chat with the exact Antigravity chat title. A partial or ambiguous title requires a choice. Pairing alone sends no task. A chat already in use must be unpaired before moving it.
 5. Ask Codex to have Antigravity calculate 17 + 8 and report the answer. Check both the delivery history and the original conversations for the question and reply. A live task consumes client usage.
@@ -102,8 +106,8 @@ $dir
 
 ## Models and delivery status
 
-- When Codex starts a collaboration with --send-to, the tool stays open to receive the reply in that turn. Codex presents the findings in chat and the dashboard records the full reply without a second user message. If the tool disconnects before confirming, the turn ends, or another entry point initiated the task, Aridge uses the original chat queue. Antigravity still waits for the specific target chat to become idle. No model override is sent. If a receipt is missing the bridge can attempt one background wake for an idle, eligible chat. It cannot force control of a busy conversation or approve actions.
-- Antigravity uses a read-only Windows accessibility helper to associate the visible chat ID with the selected model after two matching observations. Keep it visible for about a second after switching. Check the dashboard before minimizing. No extra message is needed once recorded. Otherwise the last manual model in that chat is used. An unavailable or inconsistent model can stop delivery.
+- When Codex starts a collaboration with --send-to, the tool stays open to receive the reply in that turn. Codex presents the findings in chat and the dashboard records the full reply without a second user message. If the tool disconnects before confirming, the turn ends, or another entry point initiated the task, Aridge uses the original chat queue. Antigravity still waits for the specific target chat to become idle. Codex keeps its own model settings. Antigravity receives the selection recorded for the target chat. If a receipt is missing the bridge can attempt one background wake for an idle, eligible chat. It cannot force control of a busy conversation or approve actions.
+- Antigravity supports Chinese and English model buttons. Change the model or tier in the target chat and keep it in the foreground for about a second. The read-only Windows helper saves the new selection for that chat after two matching observations. No message is needed. At startup it also checks for a visible, non-minimized chat. Check the dashboard before minimizing. Without a recorded selection, Aridge checks the last manual turn in that chat. If the model cannot be verified, delivery stops.
 - Gemini Web follows the selection in the target page at send time by default. Keep the tab open to preserve it. Optionally specify the exact displayed model name in Manage web chat. A reopened page can reset the site's selection.
 - Submitted means queued. Received means the delivery ID was found in the target. Check the client for pending approvals, usage limits or context processing. During forwarding, 30 minutes without progress stops the run. Do not resend until you verify the target. Restarting does not replay old drafts or unconfirmed deliveries.
 - Only recent Codex usage snapshots are available when the client records them. Check other balances in the clients. Aridge does not use model provider API keys or purchase credits. Charges depend on account settings. Disable paid overages and remove custom keys to limit use to subscriptions.

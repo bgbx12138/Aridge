@@ -1,5 +1,10 @@
 # Aridge · 版本记录 / Changelog
 
+## 0.8.6
+
+- Antigravity 现在支持中文和英文模型按钮。切换模型或档位后，桥只更新当前对话的记录。服务启动时也会尝试读取已显示的对话。
+- Aridge recognizes Chinese and English model selectors in Antigravity. Changing the model or tier updates only that chat. The reader also checks for a visible chat on startup.
+
 ## 0.8.5
 
 - Codex 用发信工具发起协作时，优先在当前轮接收答复。工具断开或轮次变化时，未确认的回信改用原队列。Antigravity 仍等待目标对话空闲。

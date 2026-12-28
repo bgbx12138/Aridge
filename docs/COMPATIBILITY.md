@@ -1,10 +1,10 @@
 # 兼容性与验收 / Compatibility and acceptance
 
-| 组件 / Component | 0.8.5 范围 / Scope |
+| 组件 / Component | 0.8.6 范围 / Scope |
 | --- | --- |
 | Windows | x64，单人账号，中文或英文。Single-user profile, bundled CPython 3.14.11. |
 | Codex Desktop | 需要本地 queue 命令、线程与消息参数、state_5.sqlite 和对话记录。Requires desktop queue flags and the local thread index. |
-| Antigravity App | 需要 send-message、--as-user、本地对话索引与插件宿主。App only. IDE untested. |
+| Antigravity App | 需要 send-message、--as-user、本地对话索引与插件宿主。支持简体中文与英文模型按钮。Simplified Chinese and English model selectors. App only. IDE untested. |
 | Chrome | MV3 开发者模式，Gemini 可选。Unpacked MV3 extension. Web layout may change. |
 | 其他 / Other | macOS、Linux、ARM 和多用户服务器未验证。Other platforms and shared hosts unverified. |
 

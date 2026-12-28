@@ -109,6 +109,29 @@ class BridgeTests(unittest.TestCase):
             self.assertEqual(self.clients.selected, "gemini-helium-" + tier)
             self.act(pair, "stop")
 
+    def test_new_selection_replaces_only_this_chats_model_before_delivery(self):
+        a, b = self.pair(), self.pair(1, 1)
+        cid = a["gemini_id"]
+        self.bridge.observe_model(cid, "Gemini Neon Extra High")
+        self.bridge.observe_model(b["gemini_id"], "Gemini Helium High")
+        self.clients.append("gemini", cid, {"type": "USER_INPUT", "source": "USER_EXPLICIT",
+                                            "content": "continue"})
+        self.clients.busy.add(cid)
+        self.start(a, "gemini")
+        self.bridge.tick()
+        self.assertFalse(self.clients.sent)
+        self.bridge.observe_model(cid, "Gemini Neon Medium")
+        self.clients.busy.clear()
+        self.bridge.tick()
+        self.assertEqual(self.clients.selected, "gemini-4-neon-medium")
+        self.assertEqual(self.bridge.model_preview(b), "gemini-helium-high")
+        self.act(a, "stop")
+        self.bridge.observe_model(cid, "Gemini Helium Low")
+        self.bridge = Bridge(self.clients, self.folder)
+        self.start(a, "gemini")
+        self.bridge.tick()
+        self.assertEqual(self.clients.selected, "gemini-helium-low")
+
     def test_unknown_selector_blocks_previous_tier(self):
         p = self.pair()
         self.bridge.observe_model(p["gemini_id"], "Gemini Helium Medium")

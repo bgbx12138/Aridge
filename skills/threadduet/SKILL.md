@@ -4,11 +4,13 @@ description: 绑定后由智能体用 --recipients 与 --send-to 选择收件人
 ---
 
 <!-- ThreadDuet managed skill -->
-# Aridge 0.8.5 · Agent Bridge（原双向桥）
+# Aridge 0.8.6 · Agent Bridge（原双向桥）
 
 After initial binding, the originating agent chooses recipients using --recipients then --send-to desktop, web or team. In agent routing mode the user need not name recipients again. Obey explicit restrictions. Never send twice. For compatibility mode see below.
 
 版本用法见插件根目录 ARIDGE.md，也可打开 http://127.0.0.1:18746/guide 。0.7.2 起桥自动恢复回信。显示「正在核对原回执」或「回信尚未提交」时等待原任务，不另起一轮。扩展从 0.7.1 起支持空闲自动重载。检查管理页 web_version 和 web_update，等待中的更新无需重发任务。
+
+0.8.6 支持 Antigravity 的简体中文和英文模型按钮。以目标对话最近读取的手选模型和档位为准，不固定档位。若无法确认，核对管理页的目标对话和模型记录。请勿借用其他对话的档位，也无需手动发送占位消息。
 
 「后台核对」表示扩展正在只读检查原网页的已保存回信，不需手动打开网页。网页在等待发送按钮、核对草稿或等待回执时，不要另起一轮或自动重新起草。
 

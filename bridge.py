@@ -24,7 +24,7 @@ from pair_chat import ADDRESS, resolve
 
 ROOT = Path(__file__).resolve().parent
 AUTHORITY = "%s:%s" % ADDRESS
-VERSION = "0.8.5"
+VERSION = "0.8.6"
 RESTART_STOP = "后台已重启，已停止。请核对在途消息后结束本次协作"
 ACTIVE = ("active", "paused", "error")
 
@@ -1077,7 +1077,7 @@ def watch_models(bridge):
         if not reader.exists():
             refs = ["/r:" + str(framework / "WPF" / (name + ".dll"))
                     for name in ("UIAutomationClient", "UIAutomationTypes", "WindowsBase")]
-            subprocess.run([str(framework / "csc.exe"), "/nologo", "/out:" + str(reader),
+            subprocess.run([str(framework / "csc.exe"), "/nologo", "/codepage:65001", "/out:" + str(reader),
                             *refs, str(source)], check=True, timeout=20, capture_output=True,
                            creationflags=subprocess.CREATE_NO_WINDOW)
         while True:

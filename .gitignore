@@ -1,4 +1,6 @@
 .graphflow/
+.graphflow-cache/
+graphflow-out/
 verification/
 runtime/
 dist/
